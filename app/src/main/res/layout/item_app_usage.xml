@@ -3,64 +3,63 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="12dp"
-    android:gravity="center_vertical"
-    android:background="#1E1E1E">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp"
+    android:gravity="center_vertical">
 
-    <!-- App Icon -->
     <ImageView
         android:id="@+id/ivAppIcon"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
         android:scaleType="fitCenter" />
 
-    <!-- Text and bar container -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:paddingStart="12dp">
+        android:paddingStart="14dp">
 
-        <!-- Row containing app name and time -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/tvAppName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium" />
+                android:textColor="#F0F0F0"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end" />
 
             <TextView
                 android:id="@+id/tvUsageTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#AAAAAA"
-                android:textSize="13sp"
-                android:paddingStart="8dp" />
+                android:textColor="#888888"
+                android:textSize="12sp"
+                android:paddingStart="10dp"
+                android:fontFamily="sans-serif" />
 
         </LinearLayout>
 
-        <!-- Usage bar background -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginTop="6dp"
-            android:background="#333333"
+            android:layout_height="5dp"
+            android:layout_marginTop="7dp"
+            android:background="#2A2A2A"
             android:clipChildren="true">
 
-            <!-- Usage bar fill -->
             <View
                 android:id="@+id/viewUsageBar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:background="#4CAF50" />
+                android:background="#66BB6A" />
 
         </FrameLayout>
 

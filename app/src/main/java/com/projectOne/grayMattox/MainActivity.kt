@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,12 +18,22 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        findViewById<Button>(R.id.btnManageBlockList).setOnClickListener {
+            startActivity(Intent(this, BlockListActivity::class.java))
+        }
     }
 
     override fun onResume() {
         super.onResume()
         if (!hasUsageStatsPermission()) {
-            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+            android.app.AlertDialog.Builder(this)
+                .setTitle("Permission Required")
+                .setMessage("This app needs access to usage stats to show how long you've used each app. Please enable it on the next screen.")
+                .setPositiveButton("OK") { _, _ ->
+                    startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         } else {
             loadUsageStats()
         }
@@ -41,19 +52,17 @@ class MainActivity : AppCompatActivity() {
     private fun loadUsageStats() {
         val usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
 
-        // Your existing time range — keeping exactly as you had it
         val calendar = Calendar.getInstance()
         val endTime = calendar.timeInMillis
-        calendar.set(Calendar.HOUR_OF_DAY, 6)
-        calendar.set(Calendar.MINUTE, 40)
+        calendar.set(Calendar.HOUR_OF_DAY, 0)
+        calendar.set(Calendar.MINUTE, 0)
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         val startTime = calendar.timeInMillis
 
-        // Your existing query — keeping exactly as you had it
         val statsMap = usageStatsManager.queryAndAggregateUsageStats(startTime, endTime)
 
-        // Convert your statsMap into AppUsageModel list with real names and icons
+        // Converting statsMap into AppUsageModel list with real names and icons
         val packageManager = packageManager
         val appList = statsMap.values
             .filter { it.totalTimeInForeground > 0 }
