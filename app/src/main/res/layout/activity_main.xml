@@ -21,11 +21,34 @@
             android:textSize="22sp"
             android:fontFamily="sans-serif-medium" />
 
-        <Button
-            android:id="@+id/btnManageBlockList"
+        <TextView
+            android:id="@+id/tvTotalTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/block_apps" />
+            android:textColor="#AAAAAA"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="4"
+        android:layout_marginBottom="8dp">
+
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="0.5"/>
+
+        <Button
+            android:id="@+id/btnManageBlockList"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:text="@string/block_apps"
+            android:backgroundTint="@color/aqua"
+            android:textColor="@color/black"/>
+
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="0.5"/>
 
     </LinearLayout>
 

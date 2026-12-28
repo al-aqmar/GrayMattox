@@ -6,9 +6,12 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import androidx.core.content.ContextCompat
 
-class AppUsageAdapter(private val items: List<AppUsageModel>) :
-    RecyclerView.Adapter<AppUsageAdapter.ViewHolder>() {
+class AppUsageAdapter(
+    private val items: List<AppUsageModel>,
+    private val totalScreenTime: Long
+) : RecyclerView.Adapter<AppUsageAdapter.ViewHolder>() {
 
     // ViewHolder caches references to all views in one row
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -41,8 +44,15 @@ class AppUsageAdapter(private val items: List<AppUsageModel>) :
 
         // Set bar width as a percentage of the longest app's time
         // We use post() so the bar's parent has finished measuring itself first
-        val maxTime = items.firstOrNull()?.usageTimeMs ?: 1L
+        val maxTime = if (totalScreenTime > 0) totalScreenTime else 1L
         val percentage = item.usageTimeMs.toFloat() / maxTime.toFloat()
+
+        val barColor = when {
+            percentage > 0.3f -> ContextCompat.getColor(holder.itemView.context, R.color.red)
+            percentage > 0.07f -> ContextCompat.getColor(holder.itemView.context, R.color.yellow)
+            else -> ContextCompat.getColor(holder.itemView.context, R.color.lime)
+        }
+        holder.viewUsageBar.setBackgroundColor(barColor)
         holder.viewUsageBar.post {
             val parentWidth = (holder.viewUsageBar.parent as View).width
             val targetWidth = (parentWidth * percentage).toInt()

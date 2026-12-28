@@ -39,7 +39,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="40dp"
         android:text="Go Home"
-        android:backgroundTint="#FFFFFF"
-        android:textColor="#FF1744"/>
+        android:backgroundTint="@color/aqua"
+        android:textColor="@color/black"/>
 
 </LinearLayout>

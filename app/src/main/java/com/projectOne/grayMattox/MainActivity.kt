@@ -54,8 +54,8 @@ class MainActivity : AppCompatActivity() {
 
         val calendar = Calendar.getInstance()
         val endTime = calendar.timeInMillis
-        calendar.set(Calendar.HOUR_OF_DAY, 0)
-        calendar.set(Calendar.MINUTE, 0)
+        calendar.set(Calendar.HOUR_OF_DAY, 7)
+        calendar.set(Calendar.MINUTE, 30)
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         val startTime = calendar.timeInMillis
@@ -64,6 +64,11 @@ class MainActivity : AppCompatActivity() {
 
         // Converting statsMap into AppUsageModel list with real names and icons
         val packageManager = packageManager
+
+        val totalScreenTime = statsMap.values
+            .filter {it.totalTimeInForeground > 0}
+            .sumOf { it.totalTimeInForeground }
+
         val appList = statsMap.values
             .filter { it.totalTimeInForeground > 0 }
             .sortedByDescending { it.totalTimeInForeground }
@@ -79,9 +84,24 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+        findViewById<android.widget.TextView>(R.id.tvTotalTime).text = formatTime(totalScreenTime)
+
         // Hook up the RecyclerView
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = AppUsageAdapter(appList)
+        recyclerView.adapter = AppUsageAdapter(appList, totalScreenTime)
     }
+
+    private fun formatTime(timeMs: Long): String {
+        val totalSeconds = timeMs / 1000
+        val hours = totalSeconds / 3600
+        val minutes = (totalSeconds % 3600) / 60
+        val seconds = totalSeconds % 60
+        return when {
+            hours > 0 -> "${hours}h ${minutes}m ${seconds}s"
+            minutes > 0 -> "${minutes}m ${seconds}s"
+            else -> "${seconds}s"
+        }
+    }
+
 }
